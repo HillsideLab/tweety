@@ -5,7 +5,9 @@
 A small photo posting app built with Ruby on Rails.
 Live at <https://tweety.hillsidelab.net/>.
 
-![Posts with background images, shown with sample data](docs/screenshot.png)
+![The top page of the live site](docs/screenshot.jpg)
+
+Photos in the screenshot are from [Unsplash](https://unsplash.com/).
 
 I built it in January 2023 while learning Rails. In December 2026 I hardened it,
 added tests and CI, and redeployed it.
