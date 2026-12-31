@@ -1,15 +1,8 @@
+# Node comes from the official image because the Debian release behind
+# ruby:2.5.1 no longer has working apt repositories.
 FROM ruby:2.5.1
-
-RUN apt-get update -qq && apt-get install -y build-essential nodejs
-
-RUN mkdir /app
-
+COPY --from=node:16-stretch-slim /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
-
-COPY Gemfile /app/Gemfile
-
-COPY Gemfile.lock /app/Gemfile.lock
-
+COPY Gemfile Gemfile.lock /app/
 RUN bundle install
-
 COPY . /app

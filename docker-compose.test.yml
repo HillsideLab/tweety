@@ -3,7 +3,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: Dockerfile.test
+      dockerfile: Dockerfile
     platform: linux/amd64
     command: bash -c "bin/rails db:schema:load && bin/rails test"
     environment:
