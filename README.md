@@ -1,25 +1,16 @@
-# README
+# Tweety
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A small posting app on Ruby 2.5.1, Rails 5.2 and MySQL 5.6.
 
-Things you may want to cover:
+## Test
 
-* Ruby version
-    2.5.1
+    docker compose -p tweety-test -f docker-compose.test.yml run --build --rm web
 
-* System dependencies
+GitHub Actions runs the same command on every push.
 
-* Configuration
+## Production
 
-* Database creation
+    docker compose -p tweety -f docker-compose.prod.yml up -d
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Secrets are read from `.env.prod`, which is not committed.
+nginx settings to add are in `deploy/`.

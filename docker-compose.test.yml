@@ -1,0 +1,24 @@
+# Usage: docker compose -p tweety-test -f docker-compose.test.yml run --build --rm web
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    platform: linux/amd64
+    command: bash -c "bin/rails db:schema:load && bin/rails test"
+    environment:
+      RAILS_ENV: test
+      DATABASE_URL: mysql2://root:test@db/app_test
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:5.6
+    platform: linux/amd64
+    environment:
+      MYSQL_ROOT_PASSWORD: test
+      MYSQL_DATABASE: app_test
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ptest"]
+      interval: 3s
+      retries: 40

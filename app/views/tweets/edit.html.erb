@@ -1,10 +1,13 @@
 <div class="contents row">
 <%= form_tag("/tweets/#{@tweet.id}", method: :patch ) do %>
+<% @tweet.errors.full_messages.each do |message| %>
+    <p class="error"><%= message %></p>
+<% end %>
     <h3>
     EDIT
     </h3>
     <input placeholder="Image Url" type="text" name="image" value="<%= @tweet.image %>" autofocus="true">
-    <textarea cols="30" name="text" placeholder="text" rows="10"><%= @tweet.text %></textarea>
+    <textarea required maxlength="<%= Tweet::MAX_TEXT_LENGTH %>" cols="30" name="text" placeholder="text" rows="10"><%= @tweet.text %></textarea>
     <input type="submit" value="CONFIRM">
 <% end %>
 </div>

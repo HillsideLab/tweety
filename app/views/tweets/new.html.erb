@@ -1,11 +1,14 @@
 <div class="contents row">
     <div class="container">
   		<%= form_tag('/tweets', method: :post) do %>
+<% @tweet.errors.full_messages.each do |message| %>
+    <p class="error"><%= message %></p>
+<% end %>
 			<h3>
 			POST
 			</h3>
-			<input placeholder="Image URL" type="text" name="image" autofocus="true">
-			<textarea placeholder="text" name="text" cols="30" rows="10"></textarea>
+			<input placeholder="Image URL" type="text" name="image" value="<%= @tweet.image %>" autofocus="true">
+			<textarea required maxlength="<%= Tweet::MAX_TEXT_LENGTH %>" placeholder="text" name="text" cols="30" rows="10"><%= @tweet.text %></textarea>
 			<input type="submit" value="CONFIRM">
 		<% end %>
   	</div>

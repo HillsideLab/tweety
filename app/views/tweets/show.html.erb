@@ -1,5 +1,5 @@
 <div class ="contents row">
-    <div class="content_post" style="background-image: url(<%= @tweet.image %>);">
+    <div class="content_post" style="<%= tweet_background_style(@tweet.image) %>">
         <% if user_signed_in? && current_user.id == @tweet.user_id %>
             <div class="more">
                 <span><%= image_tag 'arrow_top.png' %></span>
@@ -21,10 +21,13 @@
         </span>
     </div>
     <div class="container">
+        <% if flash[:alert] %>
+            <p class="error"><%= flash[:alert] %></p>
+        <% end %>
         <!-- form-->
         <% if current_user %>
             <%= form_tag("/tweets/#{@tweet.id}/comments", method: :post) do %>
-                <textarea cols="30" name="text" placeholder="Fill in your comment!" rows="2"></textarea>
+                <textarea required maxlength="<%= Comment::MAX_TEXT_LENGTH %>" cols="30" name="text" placeholder="Fill in your comment!" rows="2"></textarea>
                 <input type="submit" value="CONFIRM">
             <% end %>
         <% end %>
