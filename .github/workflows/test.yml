@@ -11,3 +11,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose -p tweety-test -f docker-compose.test.yml run --build --rm web
+      - run: docker compose -p tweety-test -f docker-compose.test.yml run --rm --no-deps audit

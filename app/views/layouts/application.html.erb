@@ -2,23 +2,9 @@
 <html>
   <head>
     <title>Tweety</title>
-    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track' => true %>
-    <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= stylesheet_link_tag :app %>
     <%= csrf_meta_tags %>
-    <script type="text/javascript">
-      WebFontConfig = {
-        google: { families: [ 'Unica+One::latin' ] }
-      };
-      (function() {
-        var wf = document.createElement('script');
-        wf.src = ('https:' == document.location.protocol ? 'https' : 'http') +
-          '://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
-        wf.type = 'text/javascript';
-        wf.async = 'true';
-        var s = document.getElementsByTagName('script')[0];
-        s.parentNode.insertBefore(wf, s);
-      })();
-    </script>
   </head>
 
   <body>
@@ -31,7 +17,7 @@
               <ul class="user__info">
                 <li>
                   <a href="/users/<%= current_user.id %>">My Page</a>
-                  <%= link_to "Log out", destroy_user_session_path, method: :delete %>
+                  <%= button_to "Log out", destroy_user_session_path, method: :delete %>
                 </li>
               </ul>
             </span>
@@ -45,6 +31,10 @@
         <% end %>
       </div>
     </header>
+
+    <% if devise_controller? && flash[:alert] %>
+      <p class="error"><%= flash[:alert] %></p>
+    <% end %>
 
     <%= yield %>
 

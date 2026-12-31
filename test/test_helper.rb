@@ -1,10 +1,10 @@
-ENV['RAILS_ENV'] ||= 'test'
-require_relative '../config/environment'
-require 'rails/test_help'
+ENV["RAILS_ENV"] ||= "test"
+require_relative "../config/environment"
+require "rails/test_help"
 
 class ActiveSupport::TestCase
   def create_user(nickname)
-    User.create!(nickname: nickname, email: "#{nickname}@example.com", password: 'password123')
+    User.create!(nickname: nickname, email: "#{nickname}@example.com", password: "password123")
   end
 end
 

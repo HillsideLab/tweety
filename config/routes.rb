@@ -1,10 +1,11 @@
-#   # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
-# end
 Rails.application.routes.draw do
-	devise_for :users
-	root    'tweets#index'
-	resources :tweets do
-		resources :comments, only: [:create]
-	end
-	resources :users, only: [:show]
+  devise_for :users
+  root "tweets#index"
+
+  resources :tweets do
+    resources :comments, only: [:create]
+  end
+  resources :users, only: [:show]
+
+  get "up" => "rails/health#show", as: :rails_health_check
 end

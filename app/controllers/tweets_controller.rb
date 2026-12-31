@@ -12,7 +12,7 @@ class TweetsController < ApplicationController
 
     def create
         @tweet = current_user.tweets.build(tweet_params)
-        render :new unless @tweet.save
+        render :new, status: :unprocessable_content unless @tweet.save
     end
 
     def destroy
@@ -23,7 +23,7 @@ class TweetsController < ApplicationController
     end
 
     def update
-        render :edit unless @tweet.update(tweet_params)
+        render :edit, status: :unprocessable_content unless @tweet.update(tweet_params)
     end
 
     def show
