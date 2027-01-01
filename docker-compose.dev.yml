@@ -1,0 +1,27 @@
+# Runs the app on your own machine in development mode.
+# Usage: docker compose -p tweety-dev -f docker-compose.dev.yml up --build
+# The source is copied into the image, so run it again to pick up changes.
+services:
+  web:
+    build: .
+    environment:
+      RAILS_ENV: development
+      BINDING: 0.0.0.0
+      DB_PASSWORD: development
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:9.7
+    environment:
+      MYSQL_ROOT_PASSWORD: development
+    volumes:
+      - dev-db-volume:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pdevelopment"]
+      interval: 3s
+      retries: 60
+volumes:
+  dev-db-volume:

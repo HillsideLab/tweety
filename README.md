@@ -16,6 +16,7 @@ version is kept in the [v1-rails5](https://github.com/HillsideLab/tweety/tree/v1
 ## Features
 
 - Sign up, log in and log out
+- Change your account settings or delete your account
 - Post a short text with an image URL
 - Edit and delete your own posts
 - Comment on posts
@@ -55,6 +56,17 @@ Existing accounts keep their passwords.
 | The app connected to the database as root with a default password | Use a user limited to one database, with random passwords |
 | Outdated gems, and an image that no longer built | Update gems within Ruby 2.5 and fix the Dockerfile |
 
+## Run locally
+
+You only need Docker.
+
+    docker compose -p tweety-dev -f docker-compose.dev.yml up --build
+
+Open <http://localhost:3000/> and sign up. The data is kept between runs. To
+remove it:
+
+    docker compose -p tweety-dev -f docker-compose.dev.yml down -v
+
 ## Test
 
     docker compose -p tweety-test -f docker-compose.test.yml run --build --rm web
@@ -65,18 +77,40 @@ known vulnerabilities. GitHub Actions runs both on every push.
 
 ## Production
 
-    docker build -t tweety_web:rails8 .
-    docker compose -p tweety -f docker-compose.prod.yml up -d
+1. Build the image.
 
-The container creates or migrates its database when it starts. Secrets are not
-committed:
+        docker build -t tweety_web:rails8 .
 
-- `.env.prod`: `SECRET_KEY_BASE` and `DATABASE_URL` (a database user limited to
-  the app's database)
-- `/etc/tweety/db.env`: `MYSQL_ROOT_PASSWORD`
+2. Create the two secret files. Neither is committed. Use `openssl rand -hex 64`
+   for the key and `openssl rand -hex 16` for each password.
 
-The database user is created once by hand. nginx settings to add are in
-`deploy/`.
+   - `.env.prod`
+
+            SECRET_KEY_BASE=<key>
+            DATABASE_URL=mysql2://tweety:<app password>@db/tweety_production
+
+   - `/etc/tweety/db.env`
+
+            MYSQL_ROOT_PASSWORD=<root password>
+
+3. Start the database, then create a user limited to the app's database. This is
+   needed only once.
+
+        docker compose -p tweety -f docker-compose.prod.yml up -d --wait db
+        docker compose -p tweety -f docker-compose.prod.yml exec db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD"'
+
+        CREATE USER 'tweety'@'%' IDENTIFIED BY '<app password>';
+        GRANT ALL ON tweety_production.* TO 'tweety'@'%';
+
+4. Start the app. It creates or migrates its database when it starts.
+
+        docker compose -p tweety -f docker-compose.prod.yml up -d
+
+The app listens on `127.0.0.1:3000` and expects nginx to serve it over HTTPS.
+`deploy/` has the rate limit settings to add.
+
+The app cannot send mail, so password reset does not work. The live site blocks
+`/users/password` in nginx.
 
 ## Font
 

@@ -1,11 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-# This Dockerfile is designed for production, not development. Use with Kamal or build'n'run by hand:
-# docker build -t tweety .
-# docker run -d -p 80:3000 -e RAILS_MASTER_KEY=<value from config/master.key> --name tweety tweety
-
-# For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
+# Used by the docker-compose files. See README.md for how to run them.
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version
 ARG RUBY_VERSION=4.1.0
